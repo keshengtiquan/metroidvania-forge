@@ -13,7 +13,7 @@ func enter() -> void:
 	player.animation_player.play("jump")
 	player.animation_player.pause()
 	player.gravity_mulitplier = fail_gravity_mulitplier
-	if player.previous_state == jump:
+	if player.previous_state == jump or player.previous_state == attack:
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
@@ -25,6 +25,8 @@ func exit() -> void:
 
 
 func handle_input(event: InputEvent) -> PlayerState:
+	if event.is_action_pressed("attack"):
+		return attack
 	if event.is_action_pressed("jump"):
 		if coyote_timer > 0:
 			return jump
@@ -41,6 +43,7 @@ func process(delta: float) -> PlayerState:
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
 		#player.add_debug_indicator(Color.RED)
+		VisualEffects.land_dust(player.global_position)
 		if buffer_timer > 0 and Input.is_action_pressed("jump"):
 			return jump
 		return idle

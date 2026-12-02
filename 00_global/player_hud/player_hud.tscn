@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://evu8scigiprw" path="res://00_global/player_hud/health_bar_frame.png" id="1_hv14i"]
 [ext_resource type="Script" uid="uid://bwm71goo4gm1t" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
+[ext_resource type="Resource" uid="uid://bm6vw01fksvwb" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_large.tres" id="3_tdgrf"]
+[ext_resource type="Resource" uid="uid://bs37kalo1ik2a" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_small.tres" id="4_tdgrf"]
 
 [sub_resource type="Gradient" id="Gradient_vb1bs"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -15,6 +17,27 @@ colors = PackedColorArray(0.9252813, 0.04479535, 0.39791012, 1, 0.9254902, 0.043
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5bdik"]
 gradient = SubResource("Gradient_26715")
+
+[sub_resource type="GDScript" id="GDScript_2rths"]
+script/source = "extends Button
+
+@export var paritcle_setting: HitParitcleSettings
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+	pass # Replace with function body.
+
+
+func _on_pressed() -> void:
+	#var player: Player = get_tree().get_first_node_in_group(\"Player\")
+	#VisualEffects.hit_particles(player.global_position, Vector2(-1, 0),paritcle_setting)
+	PlayerHud.show_game_over()
+	pass
+ 
+"
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=1874629055]
 process_mode = 3
@@ -62,3 +85,86 @@ value = 50.0
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_b0mo0")
 texture_progress = SubResource("GradientTexture2D_5bdik")
+
+[node name="Button" type="Button" parent="Control" unique_id=854637115]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 392.0
+offset_top = 8.0
+offset_right = 469.0
+offset_bottom = 31.0
+text = "Test Dust"
+script = SubResource("GDScript_2rths")
+paritcle_setting = ExtResource("3_tdgrf")
+
+[node name="Button" type="Button" parent="Control/Button" unique_id=908381563]
+visible = false
+layout_mode = 0
+offset_left = 392.0
+offset_top = 8.0
+offset_right = 469.0
+offset_bottom = 31.0
+text = "Test Dust"
+script = SubResource("GDScript_2rths")
+paritcle_setting = ExtResource("4_tdgrf")
+
+[node name="GameOver" type="Control" parent="Control" unique_id=425552500]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/GameOver" unique_id=959009215]
+modulate = Color(0, 0, 0, 0.7294118)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/GameOver" unique_id=99670790]
+modulate = Color(0.43752313, 0.10078909, 0.10078909, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -14.0
+offset_right = 39.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/GameOver" unique_id=1922592425]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 21.0
+offset_right = 152.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadButton" type="Button" parent="Control/GameOver/HBoxContainer" unique_id=1260048937]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "load last save"
+
+[node name="QuitButton" type="Button" parent="Control/GameOver/HBoxContainer" unique_id=294926266]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "quit to title"

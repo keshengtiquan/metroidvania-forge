@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0gkoq16nktsr"]
+
+[ext_resource type="Script" uid="uid://jgp21cvaie8t" path="res://levels/props/test_dummy/test_dummy.gd" id="1_jfbdl"]
+[ext_resource type="Texture2D" uid="uid://dpm5huqp2lu0n" path="res://general/sprites/props_destructible.png" id="1_yoejb"]
+[ext_resource type="Script" uid="uid://hm0m0vsv1cjj" path="res://00_global/visual_effects/hit_particle_settings.gd" id="2_j8duf"]
+[ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="2_jfbdl"]
+[ext_resource type="Resource" uid="uid://bs37kalo1ik2a" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_small.tres" id="3_qiu83"]
+[ext_resource type="Resource" uid="uid://bm6vw01fksvwb" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_large.tres" id="4_dr2jp"]
+[ext_resource type="AudioStream" uid="uid://brhlig7gcdnh0" path="res://general/audio/hit.wav" id="6_qiu83"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rths"]
+atlas = ExtResource("1_yoejb")
+region = Rect2(16, 52, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfe6c"]
+atlas = ExtResource("1_yoejb")
+region = Rect2(17, 10, 14, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2rths"]
+size = Vector2(12, 32)
+
+[node name="TestDummy" type="Node2D" unique_id=1449969359]
+script = ExtResource("1_jfbdl")
+particles = Array[ExtResource("2_j8duf")]([ExtResource("3_qiu83"), ExtResource("4_dr2jp")])
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=211949245]
+unique_name_in_owner = true
+position = Vector2(0, -5)
+texture = SubResource("AtlasTexture_2rths")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=220205611]
+unique_name_in_owner = true
+position = Vector2(0, -10)
+texture = SubResource("AtlasTexture_nfe6c")
+offset = Vector2(0, -19)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1509877707]
+unique_name_in_owner = true
+collision_layer = 96
+collision_mask = 0
+script = ExtResource("2_jfbdl")
+audio = ExtResource("6_qiu83")
+metadata/_custom_type_script = "uid://ptbycb4ueu2v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1516688451]
+position = Vector2(0, -29)
+shape = SubResource("RectangleShape2D_2rths")

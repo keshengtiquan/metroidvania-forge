@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dcq1825l8xtt0"]
+
+[ext_resource type="Script" uid="uid://jgp21cvaie8t" path="res://levels/props/test_dummy/test_dummy.gd" id="1_04j1k"]
+[ext_resource type="Script" uid="uid://hm0m0vsv1cjj" path="res://00_global/visual_effects/hit_particle_settings.gd" id="2_83dbo"]
+[ext_resource type="Resource" uid="uid://bs37kalo1ik2a" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_small.tres" id="3_crtwq"]
+[ext_resource type="Resource" uid="uid://bm6vw01fksvwb" path="res://00_global/visual_effects/hit_paritcle_settings/hit_wood_large.tres" id="4_ueigs"]
+[ext_resource type="Texture2D" uid="uid://dpm5huqp2lu0n" path="res://general/sprites/props_destructible.png" id="5_83i78"]
+[ext_resource type="Script" uid="uid://dsybrsdmt85s7" path="res://general/scripts/hazard_area.gd" id="6_83dbo"]
+[ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="6_i5llc"]
+[ext_resource type="AudioStream" uid="uid://brhlig7gcdnh0" path="res://general/audio/hit.wav" id="7_osguj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rths"]
+atlas = ExtResource("5_83i78")
+region = Rect2(16, 52, 16, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfe6c"]
+atlas = ExtResource("5_83i78")
+region = Rect2(33, 16, 14, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nfe6c"]
+size = Vector2(12, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2rths"]
+size = Vector2(12, 28)
+
+[node name="SpikeDummy" type="Node2D" unique_id=1449969359]
+script = ExtResource("1_04j1k")
+particles = Array[ExtResource("2_83dbo")]([ExtResource("3_crtwq"), ExtResource("4_ueigs")])
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=211949245]
+unique_name_in_owner = true
+position = Vector2(0, -5)
+texture = SubResource("AtlasTexture_2rths")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=220205611]
+unique_name_in_owner = true
+position = Vector2(0, -7)
+texture = SubResource("AtlasTexture_nfe6c")
+offset = Vector2(0, -19)
+
+[node name="HazardArea" type="Area2D" parent="BodySprite" unique_id=786343967]
+position = Vector2(0, -20)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("6_83dbo")
+damage = 10.0
+metadata/_custom_type_script = "uid://dsybrsdmt85s7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodySprite/HazardArea" unique_id=2119638857]
+modulate = Color(0.8352941, 0.120996796, 0.01568627, 0.8117647)
+shape = SubResource("RectangleShape2D_nfe6c")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1509877707]
+unique_name_in_owner = true
+collision_layer = 96
+collision_mask = 0
+script = ExtResource("6_i5llc")
+audio = ExtResource("7_osguj")
+metadata/_custom_type_script = "uid://ptbycb4ueu2v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1516688451]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_2rths")

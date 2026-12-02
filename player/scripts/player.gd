@@ -5,9 +5,14 @@ const DEBUG_JUMP = preload("uid://bjvbang82dbmi")
 #region /// 初始变量
 @onready var collision_stand: CollisionShape2D = %CollisionStand
 @onready var collision_crouch: CollisionShape2D = %CollisionCrouch
+@onready var da_stand: CollisionShape2D = %DAStand
+@onready var da_crouch: CollisionShape2D = %DACrouch
 @onready var sprite: Sprite2D = %Sprite2D
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var one_way_platform_shape_cast: ShapeCast2D = %OneWayPlatformShapeCast
+@onready var attack_area: AttackArea = %AttackArea
+@onready var attack_sprite: Sprite2D = %AttackSprite2D
+@onready var damage_area: DamageArea = $DamageArea
 
 #endregion
 
@@ -15,7 +20,7 @@ const DEBUG_JUMP = preload("uid://bjvbang82dbmi")
 @export var move_speed: float = 150
 @export var max_fall_velocity: float = 600
 #endregion
-
+signal damage_taken
 #region /// 状态变量
 var states: Array[PlayerState]
 var current_state: PlayerState:
@@ -51,6 +56,8 @@ func _ready() -> void:
 	self.call_deferred("reparent", get_tree().root)
 	Messages.player_healed.connect(_on_player_healed)
 	Messages.back_to_title_screen.connect(queue_free)
+	damage_area.damage_taken.connect(_on_danage_take)
+	hp = max_hp
 	pass
 
 func _process(_delta: float) -> void:
@@ -67,25 +74,34 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump") and velocity.y < 0:  
+		velocity.y *= 0.5
 	if event.is_action_pressed("action"):
 		Messages.player_interacted.emit(self)
+	#elif event.is_action_pressed("attack"):
+		#attack_area.activate()
+		#return
 	elif event.is_action_pressed("pause"):
 		get_tree().paused = true
 		var pause_menu: PauseMenu = load("res://pause_menu/pause_menu.tscn").instantiate()
 		add_child(pause_menu)
 		return
-		
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_MINUS:
-			if Input.is_key_pressed(KEY_SHIFT):
-				max_hp -= 10
-			else:
-				hp -= 2
-		if event.keycode == KEY_EQUAL:
-			if Input.is_key_pressed(KEY_SHIFT):
-				max_hp += 10
-			else:
-				hp += 2
+	
+	# DEBUG
+	if OS.is_debug_build():
+		if event is InputEventKey and event.pressed:
+			if event.keycode == KEY_MINUS:
+				if Input.is_key_pressed(KEY_SHIFT):
+					max_hp -= 10
+				else:
+					hp -= 2
+			if event.keycode == KEY_EQUAL:
+				if Input.is_key_pressed(KEY_SHIFT):
+					max_hp += 10
+				else:
+					hp += 2
+	# end DEBUG
+	
 	change_state(current_state.handle_input(event))
 	pass
 
@@ -132,10 +148,17 @@ func update_direction() -> void:
 	direction = Vector2(x_axis, y_axis)
 	
 	if prev_direction.x != direction.x:
+		attack_area.flip(direction.x)
+		# 左边
 		if direction.x < 0:
 			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			attack_sprite.position.x = -24
+		# 右边
 		if direction.x > 0:
 			sprite.flip_h = false
+			attack_sprite.flip_h = false
+			attack_sprite.position.x = 24
 	
 	pass
 
@@ -151,4 +174,11 @@ func add_debug_indicator(color: Color = Color.RED) -> void:
 
 func _on_player_healed(amount: float) -> void:
 	hp += amount
+	pass
+
+func _on_danage_take(attack_area: AttackArea) -> void:
+	if current_state == PlayerStateDeath:
+		return
+	hp -= attack_area.damage
+	damage_taken.emit()
 	pass

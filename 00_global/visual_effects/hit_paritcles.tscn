@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bxpwb40f3pihh"]
+
+[ext_resource type="Script" uid="uid://lejc754wjk1i" path="res://00_global/visual_effects/hit_paritcles.gd" id="1_rhvb5"]
+
+[sub_resource type="Curve" id="Curve_t8fx1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_nfe6c"]
+curve = SubResource("Curve_t8fx1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2rths"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 8, 1)
+spread = 90.0
+initial_velocity_min = 75.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 200, 0)
+alpha_curve = SubResource("CurveTexture_nfe6c")
+
+[node name="HitParitcles" type="GPUParticles2D" unique_id=88122717]
+z_index = 6
+emitting = false
+one_shot = true
+explosiveness = 0.9
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_2rths")
+script = ExtResource("1_rhvb5")

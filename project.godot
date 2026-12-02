@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Metroidvania Forge"
-run/main_scene="uid://dagq3fwqtjvhd"
+run/main_scene="uid://8lidg4hqe43w"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,7 @@ SaveManager="*uid://c8cmrmin3mo2g"
 Messages="*uid://bvlkt6i4ct4kd"
 PlayerHud="*uid://b23jjjl55rlpk"
 Audio="*uid://ddpypcveqh55p"
+VisualEffects="*uid://cj6s1kth4jr8u"
 
 [display]
 
@@ -33,7 +34,7 @@ window/size/viewport_width=480
 window/size/viewport_height=270
 window/size/window_width_override=1440
 window/size/window_height_override=810
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [global_group]
@@ -121,6 +122,9 @@ pause={
 2d_physics/layer_1="ground"
 2d_physics/layer_2="onewayplatform"
 2d_physics/layer_5="player"
+2d_physics/layer_6="Enemy"
+2d_physics/layer_7="Breakable"
+2d_physics/layer_8="SlamBreakable"
 
 [physics]
 
@@ -130,3 +134,4 @@ pause={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
