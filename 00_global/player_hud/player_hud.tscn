@@ -32,9 +32,12 @@ func _ready() -> void:
 
 
 func _on_pressed() -> void:
-	#var player: Player = get_tree().get_first_node_in_group(\"Player\")
+	var player: Player = get_tree().get_first_node_in_group(\"Player\")
 	#VisualEffects.hit_particles(player.global_position, Vector2(-1, 0),paritcle_setting)
-	PlayerHud.show_game_over()
+	#PlayerHud.show_game_over()
+	#player.double_jump = !player.double_jump
+	player.dash = !player.dash
+	
 	pass
  
 "
@@ -88,7 +91,6 @@ texture_progress = SubResource("GradientTexture2D_5bdik")
 
 [node name="Button" type="Button" parent="Control" unique_id=854637115]
 unique_name_in_owner = true
-visible = false
 layout_mode = 0
 offset_left = 392.0
 offset_top = 8.0

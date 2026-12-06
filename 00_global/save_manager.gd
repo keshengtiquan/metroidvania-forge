@@ -103,7 +103,7 @@ func setup_player() -> void:
 	player.max_hp = save_data.get("max_hp", 20)
 	player.hp = save_data.get("hp", 20)
 	player.dash = save_data.get("dash", false)
-	player.double_jump = save_data.get("double_jumph", false)
+	player.double_jump = save_data.get("double_jump", false)
 	player.ground_slam = save_data.get("ground_slam", false)
 	player.morph_roll = save_data.get("morph_roll", false)
 	player.global_position = Vector2(

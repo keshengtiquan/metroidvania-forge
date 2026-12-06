@@ -8,6 +8,8 @@ func init() -> void:
 
 func enter() -> void:
 	player.animation_player.play("idle")
+	player.jump_count = 0
+	player.dash_count = 0
 	pass
 
 func exit() -> void:
@@ -15,10 +17,13 @@ func exit() -> void:
 
 
 func handle_input(_event: InputEvent) -> PlayerState:
+	if _event.is_action_pressed("dash") and player.can_dash():
+		return dash
 	if _event.is_action_pressed("attack"):
 		return attack
 	if _event.is_action_pressed("jump"):
 		return jump
+
 	return next_state
 
 func process(_delta: float) -> PlayerState:

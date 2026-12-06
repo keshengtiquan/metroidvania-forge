@@ -37,12 +37,13 @@ func _on_damage_taken(attack_area: AttackArea) -> void:
 	if hp > 0:
 		Audio.play_spatial_sound(hit_audio, pos)
 		for h in hit_particles:
+			print(pos)
 			VisualEffects.hit_particles(pos, dir, h)
 	else:
 		Audio.play_spatial_sound(destory_audio, pos)
 		for d in destory_particles:
 			VisualEffects.hit_particles(pos, dir, d)
-		clear_collision
+		clear_collision()
 		var tween: Tween = create_tween()
 		tween.tween_property(self, "modulate", Color(modulate, 0), 0.2)
 		await tween.finished

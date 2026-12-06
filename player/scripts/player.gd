@@ -7,7 +7,7 @@ const DEBUG_JUMP = preload("uid://bjvbang82dbmi")
 @onready var collision_crouch: CollisionShape2D = %CollisionCrouch
 @onready var da_stand: CollisionShape2D = %DAStand
 @onready var da_crouch: CollisionShape2D = %DACrouch
-@onready var sprite: Sprite2D = %Sprite2D
+@onready var sprite: PlayerSprite = %Sprite2D
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var one_way_platform_shape_cast: ShapeCast2D = %OneWayPlatformShapeCast
 @onready var attack_area: AttackArea = %AttackArea
@@ -42,8 +42,10 @@ var max_hp: float = 20:
 	set(value):
 		max_hp = value
 		Messages.player_healed_changed.emit(hp, max_hp)
-var dash: bool = false
+var dash: bool = true
+var dash_count: int = 0
 var double_jump: bool = false
+var jump_count: int = 0
 var ground_slam: bool = false
 var morph_roll: bool = false
 #endregion
@@ -74,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("jump") and velocity.y < 0:  
+	if event.is_action_released("jump") and velocity.y < 0:  
 		velocity.y *= 0.5
 	if event.is_action_pressed("action"):
 		Messages.player_interacted.emit(self)
@@ -182,3 +184,8 @@ func _on_danage_take(attack_area: AttackArea) -> void:
 	hp -= attack_area.damage
 	damage_taken.emit()
 	pass
+
+func can_dash() -> bool:
+	if dash == false or dash_count > 0:
+		return false
+	return true

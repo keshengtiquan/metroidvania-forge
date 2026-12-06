@@ -1,23 +1,29 @@
 class_name PlayerStateJump extends PlayerState
 @export var jump_velocity: float = 450.0
+@onready var jump_audio: AudioStreamPlayer2D = %JumpAudio
 
 func init() -> void:
 	pass
 
 func enter() -> void:
-	VisualEffects.jump_dust(player.global_position)
+	if player.is_on_floor():
+		VisualEffects.jump_dust(player.global_position)
+	else:
+		VisualEffects.hit_dust(player.global_position)
 	player.animation_player.play("jump")
 	player.animation_player.pause()
 	#player.add_debug_indicator(Color.GREEN)
-	player.velocity.y = -jump_velocity
+	do_jump()
 	pass
-
+	
 func exit() -> void:
 	#player.add_debug_indicator(Color.YELLOW)
 	pass
 
 
 func handle_input(event: InputEvent) -> PlayerState:
+	if event.is_action_pressed("dash") and player.can_dash():
+		return dash
 	if event.is_action_pressed("attack"):
 		return attack
 	if event.is_action_released("jump"):
@@ -41,3 +47,14 @@ func set_jump_frame() -> void:
 	var frame: float = remap(player.velocity.y, -jump_velocity, 0.0, 0.0, 0.5)
 	player.animation_player.seek(frame, true)
 	pass
+
+func do_jump() -> void:
+	
+	if player.jump_count > 0:
+		if player.double_jump == false:
+			return 
+		elif player.jump_count > 1:
+			return 
+	player.jump_count += 1
+	player.velocity.y = -jump_velocity
+	jump_audio.play()
