@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://c5vpkn18n8hsl" path="res://player/states/death.gd" id="9_tqiix"]
 [ext_resource type="Script" uid="uid://c1wxwljxc1xf4" path="res://player/states/dash.gd" id="10_65viv"]
 [ext_resource type="Script" uid="uid://6elvigpr616e" path="res://general/scripts/attack_area.gd" id="11_2ieo8"]
+[ext_resource type="Script" uid="uid://fwhkaegwe6oi" path="res://player/states/ground_slam.gd" id="11_bjvpn"]
 [ext_resource type="Script" uid="uid://boms7h4yk66ua" path="res://player/scripts/player_sprite.gd" id="12_x7c3f"]
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="14_kb6p2"]
 [ext_resource type="AudioStream" uid="uid://2nyikh1dnayc" path="res://general/audio/aargh.wav" id="16_32hag"]
@@ -235,6 +236,21 @@ tracks/0/keys = {
 "values": [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
 }
 
+[sub_resource type="Animation" id="Animation_bjvpn"]
+resource_name = "ground_slam"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [43]
+}
+
 [sub_resource type="Animation" id="Animation_hg6s5"]
 resource_name = "idle"
 tracks/0/type = "value"
@@ -308,6 +324,7 @@ _data = {
 &"crouch": SubResource("Animation_rgyib"),
 &"dash": SubResource("Animation_65viv"),
 &"death": SubResource("Animation_e7oew"),
+&"ground_slam": SubResource("Animation_bjvpn"),
 &"idle": SubResource("Animation_hg6s5"),
 &"jump": SubResource("Animation_8t03j"),
 &"run": SubResource("Animation_2ieo8"),
@@ -316,6 +333,9 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0xyg"]
 size = Vector2(20, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjvpn"]
+size = Vector2(22, 6)
 
 [sub_resource type="Gradient" id="Gradient_boad6"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -330,6 +350,9 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebec5"]
 size = Vector2(66, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7qer"]
+size = Vector2(32, 49)
 
 [node name="Player" type="CharacterBody2D" unique_id=648462140 groups=["Player"]]
 z_index = 5
@@ -375,6 +398,11 @@ script = ExtResource("9_tqiix")
 unique_name_in_owner = true
 script = ExtResource("10_65viv")
 
+[node name="GroundSlam" type="Node" parent="States" unique_id=1302402876]
+unique_name_in_owner = true
+script = ExtResource("11_bjvpn")
+velocity = 600.0
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=303122019]
 unique_name_in_owner = true
 position = Vector2(0, -39)
@@ -392,12 +420,13 @@ hframes = 8
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=878541569]
 unique_name_in_owner = true
-position = Vector2(0, -22.5)
+visible = false
+position = Vector2(0, -23)
 shape = SubResource("CapsuleShape2D_boad6")
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1067296881]
 unique_name_in_owner = true
-position = Vector2(0, -14.75)
+position = Vector2(0, -15)
 shape = SubResource("CapsuleShape2D_rgyib")
 disabled = true
 
@@ -418,6 +447,7 @@ libraries/ = SubResource("AnimationLibrary_ebec5")
 
 [node name="OneWayPlatformShapeCast" type="ShapeCast2D" parent="." unique_id=1960358441]
 unique_name_in_owner = true
+visible = false
 position = Vector2(0, -2)
 enabled = false
 shape = SubResource("RectangleShape2D_e0xyg")
@@ -425,9 +455,20 @@ target_position = Vector2(0, 6)
 max_results = 12
 collision_mask = 2
 
+[node name="GroundSlamShapeCast" type="ShapeCast2D" parent="." unique_id=740796994]
+unique_name_in_owner = true
+position = Vector2(0, -2)
+enabled = false
+shape = SubResource("RectangleShape2D_bjvpn")
+target_position = Vector2(0, 18)
+max_results = 4
+collision_mask = 192
+collide_with_areas = true
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1744225126]
 process_mode = 3
 position = Vector2(1, -39)
+position_smoothing_speed = 125.0
 script = ExtResource("8_8t03j")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1802314810]
@@ -458,6 +499,18 @@ position = Vector2(33, 0)
 shape = SubResource("RectangleShape2D_ebec5")
 debug_color = Color(0.95049125, 0.10107149, 0.02205398, 0.41960785)
 
+[node name="GroundSlamAttackArea" type="Area2D" parent="." unique_id=1355043743]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("11_2ieo8")
+metadata/_custom_type_script = "uid://6elvigpr616e"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundSlamAttackArea" unique_id=22974095]
+position = Vector2(0, -16.5)
+shape = SubResource("RectangleShape2D_s7qer")
+debug_color = Color(0.95049125, 0.10107149, 0.02205398, 0.41960785)
+
 [node name="DamageArea" type="Area2D" parent="." unique_id=23203582]
 unique_name_in_owner = true
 collision_layer = 16
@@ -467,14 +520,12 @@ metadata/_custom_type_script = "uid://ptbycb4ueu2v"
 
 [node name="DAStand" type="CollisionShape2D" parent="DamageArea" unique_id=1002839714]
 unique_name_in_owner = true
-visible = false
-position = Vector2(0, -22.5)
+position = Vector2(0, -23)
 shape = SubResource("CapsuleShape2D_boad6")
 
 [node name="DACrouch" type="CollisionShape2D" parent="DamageArea" unique_id=524568246]
 unique_name_in_owner = true
-visible = false
-position = Vector2(0, -14.75)
+position = Vector2(0, -15)
 shape = SubResource("CapsuleShape2D_rgyib")
 disabled = true
 

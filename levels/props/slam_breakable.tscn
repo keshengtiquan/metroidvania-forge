@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c0vfvkv2ef04j"]
+
+[ext_resource type="Texture2D" uid="uid://j0wibshqx3kx" path="res://levels/tilesets/sprites/forgotten_forest_example_tileset.png" id="1_c3jbr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2rths"]
+size = Vector2(80, 14)
+
+[node name="SlamBreakable" type="StaticBody2D" unique_id=1402769024]
+collision_layer = 129
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=867161683]
+texture = ExtResource("1_c3jbr")
+region_enabled = true
+region_rect = Rect2(537, 352, 80, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1491803320]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_2rths")
