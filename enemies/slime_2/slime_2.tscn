@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://bidxyavnlt1fx"]
+
+[ext_resource type="Script" uid="uid://324nmw038bgv" path="res://enemies/script/enemy.gd" id="1_mafwj"]
+[ext_resource type="Texture2D" uid="uid://8tl4l7pw4d3n" path="res://enemies/slime/slime.png" id="2_iyqwc"]
+[ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="3_53kym"]
+[ext_resource type="AudioStream" uid="uid://b41bkb46v4knk" path="res://enemies/slime/slime_hit.wav" id="4_482dd"]
+[ext_resource type="Script" uid="uid://dsybrsdmt85s7" path="res://general/scripts/hazard_area.gd" id="5_nu28u"]
+[ext_resource type="Script" uid="uid://mybiuxkasxpm" path="res://enemies/script/edge_detector.gd" id="6_5napv"]
+[ext_resource type="Script" uid="uid://d202e2raoq4ql" path="res://enemies/script/enemy_state_machine.gd" id="7_iyqwc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ri124"]
+radius = 8.0
+height = 26.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sih5n"]
+size = Vector2(28, 16)
+
+[sub_resource type="Animation" id="Animation_ovel5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_3jlja"]
+resource_name = "death"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.39999998, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 17]
+}
+
+[sub_resource type="Animation" id="Animation_0nqm1"]
+resource_name = "stun"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_dq0sk"]
+resource_name = "walk"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uucha"]
+_data = {
+&"RESET": SubResource("Animation_ovel5"),
+&"death": SubResource("Animation_3jlja"),
+&"stun": SubResource("Animation_0nqm1"),
+&"walk": SubResource("Animation_dq0sk")
+}
+
+[node name="Slime2" type="CharacterBody2D" unique_id=1042707631]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_mafwj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=111707276]
+position = Vector2(0, -15)
+texture = ExtResource("2_iyqwc")
+hframes = 6
+vframes = 3
+frame = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75655867]
+position = Vector2(0, -8)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ri124")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=996135071]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_53kym")
+audio = ExtResource("4_482dd")
+metadata/_custom_type_script = "uid://ptbycb4ueu2v"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=986253749]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_sih5n")
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=278399419]
+unique_name_in_owner = true
+modulate = Color(0.9647059, 0.03529412, 0.03529412, 0.6784314)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("5_nu28u")
+metadata/_custom_type_script = "uid://dsybrsdmt85s7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=552039502]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_sih5n")
+
+[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=809885497]
+unique_name_in_owner = true
+position = Vector2(7, 0)
+target_position = Vector2(0, 10)
+script = ExtResource("6_5napv")
+metadata/_custom_type_script = "uid://mybiuxkasxpm"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2074347918]
+libraries/ = SubResource("AnimationLibrary_uucha")
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=425829763]
+script = ExtResource("7_iyqwc")
+metadata/_custom_type_script = "uid://d202e2raoq4ql"

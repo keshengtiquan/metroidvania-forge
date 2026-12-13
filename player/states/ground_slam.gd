@@ -32,7 +32,7 @@ func exit() -> void:
 	VisualEffects.hit_dust(player.global_position)
 	Audio.play_spatial_sound(BOOM_AUDIO, player.global_position)
 	damage_area.end_invulnerable()
-	ground_slam_attack_area.set_active(false)
+	ground_slam_attack_area.set_active(false )
 	pass
 
 

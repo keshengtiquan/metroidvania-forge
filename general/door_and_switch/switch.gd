@@ -33,7 +33,6 @@ func _on_player_interacted(_player: Player) -> void:
 	SaveManager.persistent_data[unique_name()] = "open"
 	activated.emit()
 	set_open()
-	print(32)
 
 func set_open()-> void:
 	is_open = true

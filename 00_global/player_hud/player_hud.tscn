@@ -36,7 +36,7 @@ func _on_pressed() -> void:
 	#VisualEffects.hit_particles(player.global_position, Vector2(-1, 0),paritcle_setting)
 	#PlayerHud.show_game_over()
 	#player.double_jump = !player.double_jump
-	player.dash = !player.dash
+	player.morph_roll = !player.morph_roll
 	
 	pass
  

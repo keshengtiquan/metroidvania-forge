@@ -2,6 +2,7 @@
 @icon("res://general/icons/breakable.svg")
 class_name Breakable extends Node2D
 signal destoryed
+signal damage_taken
 @export var hp: float = 3.0
 @export var fixed_hit_count: bool = false
 
@@ -35,11 +36,12 @@ func _on_damage_taken(attack_area: AttackArea) -> void:
 	var pos: Vector2 = global_position + emission_offset
 	
 	if hp > 0:
+		damage_taken.emit()
 		Audio.play_spatial_sound(hit_audio, pos)
 		for h in hit_particles:
-			print(pos)
 			VisualEffects.hit_particles(pos, dir, h)
 	else:
+		destoryed.emit()
 		Audio.play_spatial_sound(destory_audio, pos)
 		for d in destory_particles:
 			VisualEffects.hit_particles(pos, dir, d)

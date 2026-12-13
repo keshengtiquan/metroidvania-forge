@@ -8,6 +8,8 @@ enum REVERB_TYPE {NONE, SMALL, MEDIUM, LAGER }
 @export var ui_success_audio: AudioStream
 @export var ui_error_audio: AudioStream
 
+var audio_pool: Array[AudioStreamPlayer2D ]
+var audio_index: int = 0
 var current_track: int = 0
 var music_tweens: Array[Tween]
 var ui_audio_player: AudioStreamPlaybackPolyphonic
@@ -20,6 +22,11 @@ var ui_audio_player: AudioStreamPlaybackPolyphonic
 func _ready() -> void:
 	ui.play()
 	ui_audio_player = ui.get_stream_playback()
+	for i in 32:
+		var audio_player: AudioStreamPlayer2D = AudioStreamPlayer2D .new()
+		add_child(audio_player)
+		audio_player.bus = "SFX"
+		audio_pool.append(audio_player)
 	pass 
 	
 func play_music(audio: AudioStream) -> void:
@@ -79,14 +86,22 @@ func set_reverb(type: REVERB_TYPE) -> void:
 			reverb_fx.room_size = 0.8
 	pass
 
-func play_spatial_sound(audio: AudioStream, pos: Vector2) -> void:
-	var ap: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
-	add_child(ap)
-	ap.bus = "SFX"
-	ap.global_position = pos
-	ap.stream = audio
-	ap.finished.connect(ap.queue_free)
-	ap.play()
+func play_spatial_sound(audio: AudioStream, pos: Vector2,ignore_pool: bool = false) -> void:
+	if ignore_pool:
+		var ap: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		add_child(ap)
+		ap.bus = "SFX"
+		ap.global_position = pos
+		ap.stream = audio
+		ap.finished.connect(ap.queue_free)
+		ap.play()
+	else:
+		var ap: AudioStreamPlayer2D = audio_pool[audio_index ]
+		ap.global_position = pos
+		ap.stream = audio
+		ap.play()
+		audio_index = wrapi(audio_index + 1, 0, 32)
+		pass
 	pass
 
 func player_ui_audio(audio: AudioStream) -> void:

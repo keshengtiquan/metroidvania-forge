@@ -32,6 +32,8 @@ func handle_input(_event: InputEvent) -> PlayerState:
 			player.position.y += 4
 			return fail
 		return jump
+	if _event.is_action_pressed("action") and player.can_morph():
+		return ball
 	return next_state
 
 func process(_delta: float) -> PlayerState:
