@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bm8f68sq5flg3" path="res://general/ability_pickup/AbilityPickup.tscn" id="14_f7pug"]
 [ext_resource type="PackedScene" uid="uid://b5h7m6ap8g7s2" path="res://general/save_point/save_point.tscn" id="15_jgc46"]
 [ext_resource type="PackedScene" uid="uid://bfj3apwlhqdj8" path="res://enemies/slime/slime.tscn" id="16_dk0co"]
+[ext_resource type="PackedScene" uid="uid://bidxyavnlt1fx" path="res://enemies/slime_2/slime_2.tscn" id="16_pactg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nfe6c"]
 size = Vector2(63, 64)
@@ -95,5 +96,8 @@ type = 3
 [node name="SavePoint" parent="." unique_id=1495767845 instance=ExtResource("15_jgc46")]
 position = Vector2(240, 773)
 
+[node name="Slime2" parent="." unique_id=1042707631 instance=ExtResource("16_pactg")]
+position = Vector2(507, 709)
+
 [node name="Slime" parent="." unique_id=885799248 instance=ExtResource("16_dk0co")]
-position = Vector2(506, 708)
+position = Vector2(529, 536)

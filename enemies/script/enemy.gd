@@ -12,8 +12,7 @@ signal was_killed()
 @export var affected_by_gravite: bool = true
 @export var face_left_on_start: bool = false
 
-@export_category("Audio")
-@export var death_audio: AudioStream
+
 
 var sprite: Sprite2D
 var animation: AnimationPlayer
@@ -85,6 +84,7 @@ func play_animation(anime_name: String) -> void:
 
 func _on_damage_taken(a: AttackArea) -> void:
 	# health -
+	blackboard.damage_source = a
 	blackboard.health -= a.damage
 	if blackboard.health <= 0:
 		damage_area.queue_free()

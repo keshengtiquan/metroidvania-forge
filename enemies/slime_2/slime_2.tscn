@@ -5,8 +5,13 @@
 [ext_resource type="Script" uid="uid://ptbycb4ueu2v" path="res://general/scripts/damage_area.gd" id="3_53kym"]
 [ext_resource type="AudioStream" uid="uid://b41bkb46v4knk" path="res://enemies/slime/slime_hit.wav" id="4_482dd"]
 [ext_resource type="Script" uid="uid://dsybrsdmt85s7" path="res://general/scripts/hazard_area.gd" id="5_nu28u"]
-[ext_resource type="Script" uid="uid://mybiuxkasxpm" path="res://enemies/script/edge_detector.gd" id="6_5napv"]
 [ext_resource type="Script" uid="uid://d202e2raoq4ql" path="res://enemies/script/enemy_state_machine.gd" id="7_iyqwc"]
+[ext_resource type="Script" uid="uid://nop2udohnay4" path="res://enemies/script/states/es_walk.gd" id="8_5napv"]
+[ext_resource type="Script" uid="uid://bald2n603evgk" path="res://enemies/script/decision_engines/decision_engine_basic.gd" id="8_53kym"]
+[ext_resource type="Script" uid="uid://bjj1e4vsdyli7" path="res://enemies/script/states/es_stun.gd" id="9_ovel5"]
+[ext_resource type="Script" uid="uid://cxbo22dm8hgbw" path="res://enemies/script/states/es_death.gd" id="10_3jlja"]
+[ext_resource type="AudioStream" uid="uid://dewyjcqej02w" path="res://enemies/slime/slime_death.wav" id="11_ovel5"]
+[ext_resource type="Script" uid="uid://bh11saj44g51e" path="res://enemies/script/sensors/edge_sensor.gd" id="12_ovel5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ri124"]
 radius = 8.0
@@ -67,6 +72,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_dq0sk"]
 resource_name = "walk"
 length = 0.6
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -130,16 +136,35 @@ metadata/_custom_type_script = "uid://dsybrsdmt85s7"
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_sih5n")
 
-[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=809885497]
-unique_name_in_owner = true
-position = Vector2(7, 0)
-target_position = Vector2(0, 10)
-script = ExtResource("6_5napv")
-metadata/_custom_type_script = "uid://mybiuxkasxpm"
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2074347918]
 libraries/ = SubResource("AnimationLibrary_uucha")
 
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=425829763]
 script = ExtResource("7_iyqwc")
 metadata/_custom_type_script = "uid://d202e2raoq4ql"
+
+[node name="ESWalk" type="Node" parent="EnemyStateMachine" unique_id=1997246227]
+unique_name_in_owner = true
+script = ExtResource("8_5napv")
+metadata/_custom_type_script = "uid://nop2udohnay4"
+
+[node name="ESStun" type="Node" parent="EnemyStateMachine" unique_id=729138752]
+unique_name_in_owner = true
+script = ExtResource("9_ovel5")
+metadata/_custom_type_script = "uid://bjj1e4vsdyli7"
+
+[node name="ESDeath" type="Node" parent="EnemyStateMachine" unique_id=616911059]
+unique_name_in_owner = true
+script = ExtResource("10_3jlja")
+death_audio = ExtResource("11_ovel5")
+metadata/_custom_type_script = "uid://cxbo22dm8hgbw"
+
+[node name="DecisionEngineBasic" type="Node" parent="." unique_id=1648971834]
+script = ExtResource("8_53kym")
+metadata/_custom_type_script = "uid://bald2n603evgk"
+
+[node name="EdgeSensor" type="RayCast2D" parent="." unique_id=1713780151]
+position = Vector2(6, 0)
+target_position = Vector2(0, 8)
+script = ExtResource("12_ovel5")
+metadata/_custom_type_script = "uid://bh11saj44g51e"
